@@ -1,0 +1,20 @@
+# render.yaml — Déploiement du backend PHP sur Render (free tier)
+# Placer ce fichier à la RACINE du dépôt backend
+
+services:
+  - type: web
+    name: mini-site-backend
+    runtime: php
+    buildCommand: ""          # rien à compiler
+    startCommand: php -S 0.0.0.0:$PORT -t .
+    envVars:
+      - key: DB_HOST
+        value: YOUR_MYSQL_HOST       # ex: mysql.railway.app
+      - key: mon_site
+        value: mon_site
+      - key: DB_USER
+        value: YOUR_DB_USER
+      - key: DB_PASS
+        sync: false                  # à remplir dans le dashboard Render
+      - key: ALLOWED_ORIGIN
+        value: https://your-site.netlify.app   # URL de votre front Netlify
